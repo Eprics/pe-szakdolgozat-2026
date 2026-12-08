@@ -63,6 +63,9 @@ public static class MapLoader
                     case 'R':
                         field.Enter(new Boulder());
                         break;
+                    case 'T':
+                        field.PlaceCollectible(new Treasure(1));
+                        break;
                     case '1':
                         var g1 = new Goblin("Goblin 1", strength: 2);
                         field.Enter(g1);
@@ -76,7 +79,6 @@ public static class MapLoader
                 }
             }
         }
-
         return map;
     }
 }

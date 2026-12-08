@@ -10,8 +10,9 @@
     </Design.DataContext>
 
     <StackPanel Margin="20" Spacing="20">
-
-        <ItemsControl ItemsSource="{Binding Cells}">
+        <TextBlock Text="{Binding Score, StringFormat='Score: {0}'}" FontSize="20" HorizontalAlignment="Center" />
+        
+        <ItemsControl ItemsSource="{Binding Cells}" HorizontalAlignment="Center">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <UniformGrid Columns="{Binding Columns}" />

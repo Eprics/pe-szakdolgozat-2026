@@ -4,7 +4,7 @@
         x:Class="GoblinApp.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="GoblinApp"
+        Title="Caverns of Greed"
         Width="700" Height="600">
 
     <Design.DataContext>

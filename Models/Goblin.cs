@@ -27,4 +27,8 @@ public class Goblin : Pushable
             next.Enter(this);
         }
     }
+    public void AddScore(int amount)
+    {
+        Score += amount;
+    }
 }

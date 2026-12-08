@@ -4,7 +4,7 @@ namespace GoblinApp.ViewModels;
 
 public partial class MainMenuViewModel : ViewModelBase
 {
-    public string Title { get; } = "GoblinApp";
+    public string Title { get; } = "Caverns of Greed";
 
     private readonly Action _onPlay;
     private readonly Action _onExit;

@@ -24,10 +24,12 @@ public partial class CellViewModel : ViewModelBase
     private string ComputeDisplay()
     {
         var pushable = Field.Pushable;
+        var collectible = Field.Collectible;
 
         if (pushable is Goblin) { return "G"; }
         if (pushable is Boulder) { return "R"; }
         if (pushable is Wall) { return "#"; }
+        if (collectible is Treasure) { return "T"; }
 
         return "";
     }

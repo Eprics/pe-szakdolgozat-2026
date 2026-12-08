@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GoblinApp.Models;
 using GoblinApp.Services;
@@ -8,6 +9,8 @@ namespace GoblinApp.ViewModels;
 public partial class GameViewModel : ViewModelBase
 {
     private readonly List<Goblin> _goblins;
+    [ObservableProperty]
+    public partial int Score { get; set; }
     private readonly Action _onExitToMenu;
 
     public ObservableCollection<CellViewModel> Cells { get; } = new();
@@ -27,6 +30,7 @@ public partial class GameViewModel : ViewModelBase
 
         Columns = map.Width;
         _goblins = map.Goblins;
+        Score = _goblins.Count > 0 ? _goblins[0].Score : 0;
 
         for (var y = 0; y < map.Height; y++)
         {
@@ -43,6 +47,7 @@ public partial class GameViewModel : ViewModelBase
         if (_goblins.Count == 0) { return; }
 
         _goblins[0].Step(direction);
+        Score = _goblins[0].Score;
 
         foreach (var cell in Cells)
         {
